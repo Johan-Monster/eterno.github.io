@@ -1,0 +1,3301 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aroma Eterno - Café de Origen Premium</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500&family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ============================================
+           CSS RESET & BASE STYLES
+           ============================================ */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            /* Color Palette - Coffee & Earth Tones */
+            --color-primary: #2C2416;
+            --color-secondary: #4A3728;
+            --color-accent: #8B7355;
+            --color-gold: #D4AF37;
+            --color-cream: #F5F1E8;
+            --color-cream-dark: #E8DFD0;
+            --color-white: #FFFFFF;
+            --color-black: #1A1A1A;
+            --color-green-dark: #3D5A3D;
+            --color-green-medium: #5B7B5B;
+            --color-green-light: #7A9B7A;
+            --color-brown-light: #8B6F47;
+            --color-brown-medium: #6B4423;
+            --color-overlay: rgba(26, 26, 26, 0.7);
+            
+            /* Typography */
+            --font-primary: 'Playfair Display', serif;
+            --font-secondary: 'Montserrat', sans-serif;
+            --font-accent: 'Cormorant Garamond', serif;
+            
+            /* Spacing */
+            --spacing-xs: 0.5rem;
+            --spacing-sm: 1rem;
+            --spacing-md: 2rem;
+            --spacing-lg: 4rem;
+            --spacing-xl: 6rem;
+            --spacing-xxl: 8rem;
+            
+            /* Transitions */
+            --transition-fast: 0.3s ease;
+            --transition-normal: 0.5s ease;
+            --transition-slow: 0.8s ease;
+            
+            /* Shadows */
+            --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.1);
+            --shadow-md: 0 5px 25px rgba(0, 0, 0, 0.15);
+            --shadow-lg: 0 10px 50px rgba(0, 0, 0, 0.2);
+            --shadow-xl: 0 20px 80px rgba(0, 0, 0, 0.25);
+            
+            /* Border Radius */
+            --radius-sm: 4px;
+            --radius-md: 8px;
+            --radius-lg: 16px;
+            --radius-xl: 24px;
+            --radius-full: 50%;
+            
+            /* Logo URL - Centralizado */
+            --logo-url: url('REEMPLAZAR__Arom_e.jpeg');
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            font-family: var(--font-secondary);
+            color: var(--color-primary);
+            line-height: 1.7;
+            overflow-x: hidden;
+            background-color: var(--color-cream);
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* ============================================
+           TYPOGRAPHY SYSTEM
+           ============================================ */
+        h1, h2, h3, h4, h5, h6 {
+            font-family: var(--font-primary);
+            font-weight: 600;
+            line-height: 1.2;
+            margin-bottom: var(--spacing-sm);
+        }
+
+        h1 {
+            font-size: clamp(2.5rem, 6vw, 5rem);
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+
+        h2 {
+            font-size: clamp(2rem, 4vw, 3.5rem);
+            font-weight: 600;
+            letter-spacing: -0.01em;
+        }
+
+        h3 {
+            font-size: clamp(1.5rem, 3vw, 2.5rem);
+            font-weight: 600;
+        }
+
+        h4 {
+            font-size: clamp(1.25rem, 2vw, 1.75rem);
+            font-weight: 500;
+        }
+
+        p {
+            margin-bottom: var(--spacing-sm);
+            font-size: 1.05rem;
+            line-height: 1.8;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: var(--transition-fast);
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* ============================================
+           UTILITY CLASSES
+           ============================================ */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 var(--spacing-md);
+        }
+
+        .container-narrow {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 var(--spacing-md);
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .text-uppercase {
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+        }
+
+        .section-padding {
+            padding: var(--spacing-xxl) 0;
+        }
+
+        .section-padding-large {
+            padding: calc(var(--spacing-xxl) * 1.5) 0;
+        }
+
+        /* ============================================
+           ANIMATIONS & KEYFRAMES
+           ============================================ */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes fadeInRight {
+            from {
+                opacity: 0;
+                transform: translateX(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes scaleIn {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes floatAnimation {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+        }
+
+        @keyframes shimmer {
+            0% {
+                background-position: -1000px 0;
+            }
+            100% {
+                background-position: 1000px 0;
+            }
+        }
+
+        @keyframes rotate {
+            from {
+                transform: rotate(0deg);
+            }
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        @keyframes slideInFromBottom {
+            from {
+                transform: translateY(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        /* Scroll Reveal Animation Classes */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .reveal-left {
+            opacity: 0;
+            transform: translateX(-60px);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .reveal-left.active {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .reveal-right {
+            opacity: 0;
+            transform: translateX(60px);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .reveal-right.active {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .reveal-scale {
+            opacity: 0;
+            transform: scale(0.85);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .reveal-scale.active {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        /* Staggered Animation Delays */
+        .delay-100 { transition-delay: 0.1s; }
+        .delay-200 { transition-delay: 0.2s; }
+        .delay-300 { transition-delay: 0.3s; }
+        .delay-400 { transition-delay: 0.4s; }
+        .delay-500 { transition-delay: 0.5s; }
+        .delay-600 { transition-delay: 0.6s; }
+        .delay-700 { transition-delay: 0.7s; }
+        .delay-800 { transition-delay: 0.8s; }
+
+        /* ============================================
+           PRELOADER
+           ============================================ */
+        .preloader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 99999;
+            transition: opacity 0.6s ease, visibility 0.6s ease;
+        }
+
+        .preloader.hidden {
+            opacity: 0 !important;
+            visibility: hidden !important;
+            pointer-events: none !important;
+        }
+
+        .preloader-content {
+            text-align: center;
+            color: var(--color-white);
+        }
+
+        .preloader-logo {
+            width: 150px;
+            height: 150px;
+            margin: 0 auto var(--spacing-md);
+            animation: pulse 2s infinite;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            background: var(--color-white);
+            padding: 15px;
+            box-shadow: 0 10px 40px rgba(212, 175, 55, 0.3);
+        }
+
+        .preloader-logo img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .preloader-text {
+            font-family: var(--font-primary);
+            font-size: 1.5rem;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            animation: fadeInUp 1s ease;
+            color: var(--color-gold);
+        }
+
+        .preloader-spinner {
+            width: 60px;
+            height: 60px;
+            border: 3px solid rgba(255, 255, 255, 0.2);
+            border-top-color: var(--color-gold);
+            border-radius: 50%;
+            margin: var(--spacing-md) auto 0;
+            animation: rotate 1s linear infinite;
+        }
+
+        /* ============================================
+           NAVIGATION HEADER - CON LOGO REAL
+           ============================================ */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 10000;
+            background: transparent;
+            transition: all var(--transition-normal);
+            padding: var(--spacing-md) 0;
+        }
+
+        .header.scrolled {
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(20px);
+            box-shadow: var(--shadow-md);
+            padding: var(--spacing-sm) 0;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 0 var(--spacing-md);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+            z-index: 10001;
+            text-decoration: none;
+        }
+
+        .logo-img {
+            width: 65px;
+            height: 65px;
+            object-fit: contain;
+            transition: all var(--transition-normal);
+            border-radius: var(--radius-md);
+            background: var(--color-white);
+            padding: 5px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .header.scrolled .logo-img {
+            width: 55px;
+            height: 55px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+        }
+
+        .logo-text {
+            font-family: var(--font-primary);
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--color-white);
+            letter-spacing: 0.05em;
+            transition: all var(--transition-normal);
+        }
+
+        .header.scrolled .logo-text {
+            color: var(--color-primary);
+        }
+
+        /* Navigation Menu */
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-lg);
+            list-style: none;
+        }
+
+        .nav-link {
+            font-family: var(--font-secondary);
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: var(--color-white);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            position: relative;
+            padding: 0.5rem 0;
+            transition: all var(--transition-fast);
+        }
+
+        .header.scrolled .nav-link {
+            color: var(--color-primary);
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--color-gold);
+            transition: width var(--transition-normal);
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .nav-link:hover {
+            color: var(--color-gold);
+        }
+
+        /* Mobile Menu Toggle */
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            z-index: 10001;
+            padding: 10px;
+        }
+
+        .menu-toggle span {
+            width: 28px;
+            height: 2px;
+            background: var(--color-white);
+            margin: 5px 0;
+            transition: var(--transition-normal);
+            border-radius: 2px;
+        }
+
+        .header.scrolled .menu-toggle span {
+            background: var(--color-primary);
+        }
+
+        .menu-toggle.active span:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 5px);
+        }
+
+        .menu-toggle.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .menu-toggle.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(7px, -6px);
+        }
+
+        /* ============================================
+           HERO SECTION - CON IMAGEN PORT.2
+           ============================================ */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            background: var(--color-black);
+        }
+
+        .hero-background {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        .hero-bg-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            transform: scale(1.1);
+            animation: slowZoom 20s ease-in-out infinite alternate;
+        }
+
+        @keyframes slowZoom {
+            from { transform: scale(1.1); }
+            to { transform: scale(1); }
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(
+                to bottom,
+                rgba(0, 0, 0, 0.35) 0%,
+                rgba(0, 0, 0, 0.55) 50%,
+                rgba(0, 0, 0, 0.75) 100%
+            );
+        }
+
+        .hero-particles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: rgba(212, 175, 55, 0.6);
+            border-radius: 50%;
+            animation: floatParticle 15s infinite;
+        }
+
+        @keyframes floatParticle {
+            0%, 100% {
+                transform: translateY(100vh) translateX(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) translateX(100px);
+                opacity: 0;
+            }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            color: var(--color-white);
+            max-width: 1100px;
+            padding: 0 var(--spacing-md);
+            animation: fadeInUp 1.5s ease;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            padding: 0.75rem 2rem;
+            background: rgba(212, 175, 55, 0.25);
+            border: 2px solid var(--color-gold);
+            border-radius: 50px;
+            font-family: var(--font-secondary);
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--color-gold);
+            margin-bottom: var(--spacing-md);
+            backdrop-filter: blur(10px);
+            animation: fadeInDown 1s ease 0.3s both;
+            box-shadow: 0 4px 20px rgba(212, 175, 55, 0.3);
+        }
+
+        .hero-title {
+            font-size: clamp(3rem, 8vw, 7rem);
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: var(--spacing-md);
+            letter-spacing: -0.02em;
+            text-shadow: 3px 5px 25px rgba(0, 0, 0, 0.6);
+            animation: fadeInUp 1s ease 0.5s both;
+        }
+
+        .hero-title span {
+            display: block;
+            background: linear-gradient(135deg, var(--color-gold) 0%, #fff 50%, var(--color-gold) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            background-size: 200% auto;
+            animation: shimmer 3s linear infinite;
+        }
+
+        .hero-subtitle {
+            font-family: var(--font-accent);
+            font-size: clamp(1.3rem, 2.5vw, 2rem);
+            font-weight: 400;
+            font-style: italic;
+            color: var(--color-cream);
+            margin-bottom: var(--spacing-lg);
+            line-height: 1.6;
+            animation: fadeInUp 1s ease 0.7s both;
+            text-shadow: 2px 3px 15px rgba(0, 0, 0, 0.5);
+        }
+
+        .hero-description {
+            font-size: 1.15rem;
+            line-height: 1.9;
+            color: rgba(255, 255, 255, 0.95);
+            max-width: 800px;
+            margin: 0 auto var(--spacing-lg);
+            animation: fadeInUp 1s ease 0.9s both;
+            text-shadow: 1px 2px 10px rgba(0, 0, 0, 0.5);
+            background: rgba(0, 0, 0, 0.3);
+            padding: var(--spacing-md);
+            border-radius: var(--radius-lg);
+            backdrop-filter: blur(5px);
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: var(--spacing-md);
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fadeInUp 1s ease 1.1s both;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 1rem 2.5rem;
+            font-family: var(--font-secondary);
+            font-size: 0.95rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all var(--transition-normal);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--color-gold) 0%, #c9a227 100%);
+            color: var(--color-primary);
+            box-shadow: 0 8px 30px rgba(212, 175, 55, 0.5);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 40px rgba(212, 175, 55, 0.7);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--color-white);
+            border: 2px solid rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.15);
+            border-color: var(--color-white);
+            transform: translateY(-3px);
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(
+                90deg,
+                transparent,
+                rgba(255, 255, 255, 0.3),
+                transparent
+            );
+            transition: left 0.5s ease;
+        }
+
+        .btn:hover::before {
+            left: 100%;
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--color-white);
+            animation: bounce 2s infinite;
+            z-index: 10;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateX(-50%) translateY(0);
+            }
+            40% {
+                transform: translateX(-50%) translateY(-15px);
+            }
+            60% {
+                transform: translateX(-50%) translateY(-7px);
+            }
+        }
+
+        .scroll-indicator span {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            opacity: 0.8;
+            text-shadow: 1px 2px 8px rgba(0, 0, 0, 0.5);
+        }
+
+        .scroll-mouse {
+            width: 26px;
+            height: 42px;
+            border: 2px solid rgba(255, 255, 255, 0.7);
+            border-radius: 13px;
+            position: relative;
+        }
+
+        .scroll-mouse::before {
+            content: '';
+            position: absolute;
+            top: 8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px;
+            height: 8px;
+            background: var(--color-white);
+            border-radius: 2px;
+            animation: scrollWheel 2s infinite;
+        }
+
+        @keyframes scrollWheel {
+            0% {
+                opacity: 1;
+                transform: translateX(-50%) translateY(0);
+            }
+            100% {
+                opacity: 0;
+                transform: translateX(-50%) translateY(15px);
+            }
+        }
+
+        /* ============================================
+           LOGO SECTION - CON LOGO REAL DESTACADO
+           ============================================ */
+        .logo-section {
+            background: linear-gradient(180deg, var(--color-cream) 0%, var(--color-cream-dark) 100%);
+            padding: var(--spacing-xxl) 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .logo-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                radial-gradient(circle at 20% 50%, rgba(139, 115, 85, 0.08) 0%, transparent 50%),
+                radial-gradient(circle at 80% 50%, rgba(61, 90, 61, 0.08) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .logo-showcase {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .logo-display {
+            width: 320px;
+            height: 320px;
+            margin-bottom: var(--spacing-lg);
+            position: relative;
+            animation: floatAnimation 6s ease-in-out infinite;
+            background: var(--color-white);
+            border-radius: 50%;
+            padding: 30px;
+            box-shadow: 
+                0 20px 60px rgba(44, 36, 22, 0.15),
+                0 0 0 8px rgba(212, 175, 55, 0.2);
+        }
+
+        .logo-display img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .logo-display::before {
+            content: '';
+            position: absolute;
+            top: -15px;
+            left: -15px;
+            right: -15px;
+            bottom: -15px;
+            border: 3px solid var(--color-gold);
+            border-radius: 50%;
+            opacity: 0.4;
+            animation: pulse 3s ease-in-out infinite;
+        }
+
+        .logo-display::after {
+            content: '';
+            position: absolute;
+            top: -30px;
+            left: -30px;
+            right: -30px;
+            bottom: -30px;
+            border: 2px dashed var(--color-gold);
+            border-radius: 50%;
+            opacity: 0.2;
+            animation: rotate 20s linear infinite;
+        }
+
+        .logo-description {
+            max-width: 750px;
+            margin: 0 auto;
+        }
+
+        .logo-description h2 {
+            color: var(--color-primary);
+            margin-bottom: var(--spacing-md);
+            font-size: clamp(2rem, 4vw, 3rem);
+        }
+
+        .logo-description p {
+            font-size: 1.2rem;
+            color: var(--color-secondary);
+            line-height: 1.9;
+            font-family: var(--font-accent);
+            font-style: italic;
+        }
+
+        .brand-values {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: var(--spacing-md);
+            margin-top: var(--spacing-xl);
+        }
+
+        .value-card {
+            background: var(--color-white);
+            padding: var(--spacing-lg);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-sm);
+            transition: all var(--transition-normal);
+            border: 2px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .value-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--color-gold), var(--color-green-dark));
+            transform: scaleX(0);
+            transition: transform var(--transition-normal);
+        }
+
+        .value-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .value-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--color-gold);
+        }
+
+        .value-icon {
+            width: 70px;
+            height: 70px;
+            margin: 0 auto var(--spacing-sm);
+            background: linear-gradient(135deg, var(--color-gold) 0%, #c9a227 100%);
+            border-radius: var(--radius-full);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+        }
+
+        .value-card h4 {
+            color: var(--color-primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .value-card p {
+            color: var(--color-secondary);
+            font-size: 0.95rem;
+            margin: 0;
+        }
+
+        /* ============================================
+           HISTORY SECTION
+           ============================================ */
+        .history-section {
+            background: var(--color-white);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .history-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                linear-gradient(90deg, var(--color-cream) 1px, transparent 1px),
+                linear-gradient(var(--color-cream) 1px, transparent 1px);
+            background-size: 60px 60px;
+            opacity: 0.3;
+            pointer-events: none;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: var(--spacing-xl);
+            position: relative;
+            z-index: 1;
+        }
+
+        .section-header .subtitle {
+            display: inline-block;
+            font-family: var(--font-secondary);
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.25em;
+            color: var(--color-gold);
+            margin-bottom: var(--spacing-sm);
+            position: relative;
+            padding: 0 2rem;
+        }
+
+        .section-header .subtitle::before,
+        .section-header .subtitle::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            width: 60px;
+            height: 1px;
+            background: var(--color-gold);
+        }
+
+        .section-header .subtitle::before {
+            left: 0;
+        }
+
+        .section-header .subtitle::after {
+            right: 0;
+        }
+
+        .section-header h2 {
+            color: var(--color-primary);
+            margin-bottom: var(--spacing-md);
+        }
+
+        .history-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--spacing-xl);
+            align-items: start;
+            position: relative;
+            z-index: 1;
+        }
+
+        .history-text {
+            padding-right: var(--spacing-lg);
+        }
+
+        .history-text h3 {
+            color: var(--color-green-dark);
+            font-size: clamp(1.75rem, 3vw, 2.25rem);
+            margin-top: var(--spacing-lg);
+            margin-bottom: var(--spacing-md);
+            position: relative;
+            padding-left: var(--spacing-md);
+        }
+
+        .history-text h3::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: linear-gradient(to bottom, var(--color-gold), var(--color-green-dark));
+            border-radius: 2px;
+        }
+
+        .history-text p {
+            color: var(--color-secondary);
+            font-size: 1.08rem;
+            line-height: 1.9;
+            margin-bottom: var(--spacing-md);
+            text-align: justify;
+        }
+
+        .history-images {
+            position: sticky;
+            top: 120px;
+        }
+
+        .history-image-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: var(--spacing-md);
+        }
+
+        .history-image-wrapper {
+            position: relative;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+            transition: all var(--transition-normal);
+        }
+
+        .history-image-wrapper:hover {
+            transform: scale(1.02);
+            box-shadow: var(--shadow-xl);
+        }
+
+        .history-image-wrapper img {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+            transition: transform var(--transition-slow);
+        }
+
+        .history-image-wrapper:hover img {
+            transform: scale(1.1);
+        }
+
+        .history-image-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: var(--spacing-md);
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);
+            color: var(--color-white);
+        }
+
+        .history-image-caption {
+            font-family: var(--font-accent);
+            font-size: 1rem;
+            font-style: italic;
+            opacity: 0.9;
+        }
+
+        /* Timeline Element */
+        .timeline-marker {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+            margin: var(--spacing-md) 0;
+            padding: var(--spacing-sm) var(--spacing-md);
+            background: var(--color-cream);
+            border-left: 4px solid var(--color-gold);
+            border-radius: var(--radius-sm);
+        }
+
+        .timeline-year {
+            font-family: var(--font-primary);
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--color-gold);
+        }
+
+        .timeline-event {
+            font-size: 0.95rem;
+            color: var(--color-secondary);
+            font-weight: 500;
+        }
+
+        /* ============================================
+           PRODUCTS SECTION
+           ============================================ */
+        .products-section {
+            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+            padding: var(--spacing-xxl) 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .products-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 800px;
+            height: 800px;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .products-section .section-header .subtitle {
+            color: var(--color-gold);
+        }
+
+        .products-section .section-header h2 {
+            color: var(--color-white);
+        }
+
+        .products-intro {
+            text-align: center;
+            max-width: 900px;
+            margin: 0 auto var(--spacing-xl);
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 1.15rem;
+            line-height: 1.9;
+            position: relative;
+            z-index: 1;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: var(--spacing-lg);
+            position: relative;
+            z-index: 1;
+        }
+
+        .product-card {
+            background: var(--color-white);
+            border-radius: var(--radius-xl);
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+            transition: all var(--transition-normal);
+            position: relative;
+            group: true;
+        }
+
+        .product-card:hover {
+            transform: translateY(-15px);
+            box-shadow: var(--shadow-xl);
+        }
+
+        .product-image-wrapper {
+            position: relative;
+            height: 420px;
+            overflow: hidden;
+            background: linear-gradient(135deg, var(--color-cream) 0%, var(--color-cream-dark) 100%);
+        }
+
+        .product-image-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            transition: transform var(--transition-slow);
+        }
+
+        .product-card:hover .product-image-wrapper img {
+            transform: scale(1.1) rotate(2deg);
+        }
+
+        .product-badge {
+            position: absolute;
+            top: var(--spacing-md);
+            right: var(--spacing-md);
+            background: var(--color-gold);
+            color: var(--color-primary);
+            padding: 0.5rem 1.2rem;
+            border-radius: 50px;
+            font-family: var(--font-secondary);
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            box-shadow: var(--shadow-md);
+            z-index: 10;
+        }
+
+        .product-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, transparent 0%, rgba(44, 36, 22, 0.9) 100%);
+            opacity: 0;
+            transition: opacity var(--transition-normal);
+            display: flex;
+            align-items: flex-end;
+            padding: var(--spacing-md);
+        }
+
+        .product-card:hover .product-overlay {
+            opacity: 1;
+        }
+
+        .product-quick-view {
+            width: 100%;
+            padding: 0.9rem;
+            background: var(--color-gold);
+            color: var(--color-primary);
+            border: none;
+            border-radius: var(--radius-md);
+            font-family: var(--font-secondary);
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+        }
+
+        .product-quick-view:hover {
+            background: var(--color-white);
+            transform: scale(1.05);
+        }
+
+        .product-info {
+            padding: var(--spacing-lg);
+            background: var(--color-white);
+        }
+
+        .product-category {
+            font-family: var(--font-secondary);
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: var(--color-gold);
+            margin-bottom: 0.5rem;
+        }
+
+        .product-name {
+            font-family: var(--font-primary);
+            font-size: 1.65rem;
+            font-weight: 600;
+            color: var(--color-primary);
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .product-description {
+            color: var(--color-secondary);
+            font-size: 0.98rem;
+            line-height: 1.7;
+            margin-bottom: var(--spacing-md);
+        }
+
+        .product-features {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: var(--spacing-md);
+        }
+
+        .feature-tag {
+            padding: 0.4rem 0.9rem;
+            background: var(--color-cream);
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: var(--color-secondary);
+            border: 1px solid var(--color-cream-dark);
+        }
+
+        .product-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: var(--spacing-md);
+            border-top: 1px solid var(--color-cream-dark);
+        }
+
+        .product-price {
+            font-family: var(--font-primary);
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--color-green-dark);
+        }
+
+        .product-btn {
+            padding: 0.8rem 1.8rem;
+            background: linear-gradient(135deg, var(--color-green-dark) 0%, var(--color-green-medium) 100%);
+            color: var(--color-white);
+            border: none;
+            border-radius: 50px;
+            font-family: var(--font-secondary);
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+        }
+
+        .product-btn:hover {
+            background: linear-gradient(135deg, var(--color-green-medium) 0%, var(--color-green-light) 100%);
+            transform: translateX(5px);
+            box-shadow: var(--shadow-md);
+        }
+
+        /* ============================================
+           ORIGIN SECTION
+           ============================================ */
+        .origin-section {
+            background: var(--color-cream);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .origin-showcase {
+            position: relative;
+            min-height: 700px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: var(--spacing-xl);
+            border-radius: var(--radius-xl);
+            overflow: hidden;
+            box-shadow: var(--shadow-xl);
+        }
+
+        .origin-image {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+        }
+
+        .origin-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(
+                135deg,
+                rgba(44, 36, 22, 0.88) 0%,
+                rgba(61, 90, 61, 0.78) 100%
+            );
+        }
+
+        .origin-content {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            color: var(--color-white);
+            max-width: 900px;
+            padding: var(--spacing-xl);
+        }
+
+        .origin-content h2 {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            margin-bottom: var(--spacing-md);
+            text-shadow: 2px 4px 15px rgba(0, 0, 0, 0.4);
+        }
+
+        .origin-content p {
+            font-size: 1.2rem;
+            line-height: 1.9;
+            margin-bottom: var(--spacing-md);
+            text-shadow: 1px 2px 8px rgba(0, 0, 0, 0.3);
+        }
+
+        .origin-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: var(--spacing-md);
+            margin-top: var(--spacing-lg);
+        }
+
+        .stat-item {
+            background: rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(15px);
+            padding: var(--spacing-md);
+            border-radius: var(--radius-lg);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            transition: all var(--transition-normal);
+        }
+
+        .stat-item:hover {
+            background: rgba(255, 255, 255, 0.18);
+            transform: translateY(-5px);
+            border-color: var(--color-gold);
+        }
+
+        .stat-number {
+            font-family: var(--font-primary);
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--color-gold);
+            margin-bottom: 0.3rem;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            opacity: 0.95;
+        }
+
+        /* ============================================
+           CONTACT SECTION
+           ============================================ */
+        .contact-section {
+            background: linear-gradient(180deg, var(--color-white) 0%, var(--color-cream) 100%);
+            padding: var(--spacing-xxl) 0;
+            position: relative;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--spacing-xl);
+            margin-top: var(--spacing-xl);
+        }
+
+        .contact-info {
+            padding: var(--spacing-xl);
+            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+            border-radius: var(--radius-xl);
+            color: var(--color-white);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .contact-info::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -30%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.15) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .contact-info h3 {
+            font-size: 2rem;
+            margin-bottom: var(--spacing-md);
+            position: relative;
+            z-index: 1;
+        }
+
+        .contact-info > p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            opacity: 0.95;
+            margin-bottom: var(--spacing-lg);
+            position: relative;
+            z-index: 1;
+        }
+
+        .social-links {
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-md);
+            position: relative;
+            z-index: 1;
+        }
+
+        .social-link {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-md);
+            padding: var(--spacing-md);
+            background: rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(10px);
+            border-radius: var(--radius-lg);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all var(--transition-normal);
+            text-decoration: none;
+            color: var(--color-white);
+        }
+
+        .social-link:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateX(10px);
+            border-color: var(--color-gold);
+        }
+
+        .social-icon {
+            width: 55px;
+            height: 55px;
+            background: var(--color-gold);
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6rem;
+            flex-shrink: 0;
+            transition: all var(--transition-fast);
+        }
+
+        .social-link:hover .social-icon {
+            background: var(--color-white);
+            color: var(--color-primary);
+            transform: rotate(360deg);
+        }
+
+        .social-details {
+            flex: 1;
+        }
+
+        .social-platform {
+            font-family: var(--font-secondary);
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--color-gold);
+            margin-bottom: 0.3rem;
+        }
+
+        .social-handle {
+            font-size: 1.1rem;
+            font-weight: 500;
+        }
+
+        .social-description {
+            font-size: 0.9rem;
+            opacity: 0.85;
+            margin-top: 0.3rem;
+        }
+
+        .contact-form-wrapper {
+            background: var(--color-white);
+            padding: var(--spacing-xl);
+            border-radius: var(--radius-xl);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .contact-form-wrapper h3 {
+            color: var(--color-primary);
+            margin-bottom: var(--spacing-md);
+        }
+
+        .form-group {
+            margin-bottom: var(--spacing-md);
+        }
+
+        .form-label {
+            display: block;
+            font-family: var(--font-secondary);
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--color-secondary);
+            margin-bottom: 0.5rem;
+        }
+
+        .form-input,
+        .form-textarea {
+            width: 100%;
+            padding: 1rem 1.2rem;
+            font-family: var(--font-secondary);
+            font-size: 1rem;
+            color: var(--color-primary);
+            background: var(--color-cream);
+            border: 2px solid transparent;
+            border-radius: var(--radius-md);
+            transition: all var(--transition-fast);
+            outline: none;
+        }
+
+        .form-input:focus,
+        .form-textarea:focus {
+            background: var(--color-white);
+            border-color: var(--color-gold);
+            box-shadow: 0 0 0 4px rgba(212, 175, 55, 0.1);
+        }
+
+        .form-textarea {
+            resize: vertical;
+            min-height: 150px;
+        }
+
+        .form-submit {
+            width: 100%;
+            padding: 1.1rem 2rem;
+            background: linear-gradient(135deg, var(--color-gold) 0%, #c9a227 100%);
+            color: var(--color-primary);
+            border: none;
+            border-radius: 50px;
+            font-family: var(--font-secondary);
+            font-size: 1rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            cursor: pointer;
+            transition: all var(--transition-normal);
+            box-shadow: 0 8px 30px rgba(212, 175, 55, 0.3);
+        }
+
+        .form-submit:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 40px rgba(212, 175, 55, 0.5);
+        }
+
+        /* ============================================
+           FOOTER - CON LOGO REAL
+           ============================================ */
+        .footer {
+            background: var(--color-primary);
+            color: var(--color-white);
+            padding: var(--spacing-xl) 0 var(--spacing-md);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, 
+                var(--color-gold) 0%, 
+                var(--color-green-medium) 50%, 
+                var(--color-gold) 100%
+            );
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: var(--spacing-xl);
+            margin-bottom: var(--spacing-xl);
+        }
+
+        .footer-brand {
+            max-width: 380px;
+        }
+
+        .footer-logo-container {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-md);
+            margin-bottom: var(--spacing-md);
+            background: rgba(255, 255, 255, 0.1);
+            padding: var(--spacing-sm) var(--spacing-md);
+            border-radius: var(--radius-lg);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            backdrop-filter: blur(10px);
+        }
+
+        .footer-logo {
+            width: 70px;
+            height: 70px;
+            object-fit: contain;
+            filter: brightness(0) invert(1);
+            background: var(--color-white);
+            padding: 8px;
+            border-radius: var(--radius-md);
+        }
+
+        .footer-brand-name {
+            font-family: var(--font-primary);
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--color-gold);
+            letter-spacing: 0.03em;
+        }
+
+        .footer-brand p {
+            font-size: 0.98rem;
+            line-height: 1.8;
+            opacity: 0.85;
+            margin-bottom: var(--spacing-md);
+        }
+
+        .footer-heading {
+            font-family: var(--font-secondary);
+            font-size: 0.9rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: var(--color-gold);
+            margin-bottom: var(--spacing-md);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.7rem;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 0.95rem;
+            transition: all var(--transition-fast);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .footer-links a:hover {
+            color: var(--color-gold);
+            transform: translateX(5px);
+        }
+
+        .footer-social {
+            display: flex;
+            gap: var(--spacing-sm);
+            margin-top: var(--spacing-md);
+        }
+
+        .footer-social a {
+            width: 48px;
+            height: 48px;
+            background: rgba(255, 255, 255, 0.12);
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            transition: all var(--transition-fast);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+        }
+
+        .footer-social a:hover {
+            background: var(--color-gold);
+            color: var(--color-primary);
+            transform: translateY(-3px);
+            border-color: var(--color-gold);
+        }
+
+        .footer-bottom {
+            padding-top: var(--spacing-md);
+            border-top: 1px solid rgba(255, 255, 255, 0.12);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: var(--spacing-sm);
+        }
+
+        .footer-copyright {
+            font-size: 0.9rem;
+            opacity: 0.75;
+        }
+
+        .footer-legal {
+            display: flex;
+            gap: var(--spacing-md);
+        }
+
+        .footer-legal a {
+            font-size: 0.9rem;
+            opacity: 0.75;
+            transition: opacity var(--transition-fast);
+        }
+
+        .footer-legal a:hover {
+            opacity: 1;
+            color: var(--color-gold);
+        }
+
+        /* ============================================
+           BACK TO TOP BUTTON
+           ============================================ */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 58px;
+            height: 58px;
+            background: linear-gradient(135deg, var(--color-gold) 0%, #c9a227 100%);
+            color: var(--color-primary);
+            border: none;
+            border-radius: var(--radius-full);
+            font-size: 1.6rem;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(20px);
+            transition: all var(--transition-normal);
+            box-shadow: var(--shadow-lg);
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .back-to-top:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-xl);
+        }
+
+        /* ============================================
+           RESPONSIVE DESIGN
+           ============================================ */
+        @media (max-width: 1200px) {
+            .footer-content {
+                grid-template-columns: 1fr 1fr;
+            }
+            
+            .history-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .history-images {
+                position: static;
+                order: -1;
+            }
+            
+            .history-image-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 992px) {
+            :root {
+                --spacing-xl: 5rem;
+                --spacing-xxl: 6rem;
+            }
+            
+            .nav-menu {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 80%;
+                max-width: 450px;
+                height: 100vh;
+                background: var(--color-white);
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                gap: var(--spacing-lg);
+                transition: right var(--transition-normal);
+                box-shadow: var(--shadow-xl);
+                z-index: 10000;
+            }
+            
+            .nav-menu.active {
+                right: 0;
+            }
+            
+            .nav-link {
+                color: var(--color-primary);
+                font-size: 1.1rem;
+            }
+            
+            .menu-toggle {
+                display: flex;
+            }
+            
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .products-grid {
+                grid-template-columns: 1fr;
+                max-width: 500px;
+                margin: 0 auto;
+            }
+            
+            .origin-stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            :root {
+                --spacing-lg: 3rem;
+                --spacing-xl: 4rem;
+                --spacing-xxl: 5rem;
+            }
+            
+            .hero-title {
+                font-size: clamp(2.5rem, 10vw, 4rem);
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .btn {
+                width: 100%;
+                max-width: 320px;
+                justify-content: center;
+            }
+            
+            .logo-display {
+                width: 240px;
+                height: 240px;
+                padding: 25px;
+            }
+            
+            .brand-values {
+                grid-template-columns: 1fr;
+            }
+            
+            .history-image-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .history-image-wrapper img {
+                height: 280px;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            
+            .footer-brand {
+                max-width: 100%;
+            }
+            
+            .footer-logo-container {
+                justify-content: center;
+            }
+            
+            .footer-social {
+                justify-content: center;
+            }
+            
+            .footer-bottom {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .origin-stats {
+                grid-template-columns: 1fr;
+            }
+            
+            .origin-showcase {
+                min-height: 500px;
+            }
+            
+            .section-header .subtitle::before,
+            .section-header .subtitle::after {
+                display: none;
+            }
+        }
+
+        @media (max-width: 480px) {
+            html {
+                font-size: 14px;
+            }
+            
+            .container,
+            .container-narrow {
+                padding: 0 var(--spacing-sm);
+            }
+            
+            .logo-img {
+                width: 50px;
+                height: 50px;
+            }
+            
+            .logo-text {
+                font-size: 1.2rem;
+            }
+            
+            .hero-content {
+                padding: 0 var(--spacing-sm);
+            }
+            
+            .product-image-wrapper {
+                height: 320px;
+            }
+            
+            .social-link {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .back-to-top {
+                width: 50px;
+                height: 50px;
+                bottom: 20px;
+                right: 20px;
+                font-size: 1.3rem;
+            }
+        }
+
+        /* ============================================
+           ADDITIONAL ENHANCEMENTS
+           ============================================ */
+        
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--color-cream);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(to bottom, var(--color-gold), var(--color-brown-medium));
+            border-radius: 5px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(to bottom, var(--color-brown-medium), var(--color-primary));
+        }
+
+        /* Selection Color */
+        ::selection {
+            background: var(--color-gold);
+            color: var(--color-white);
+        }
+
+        /* Focus Styles for Accessibility */
+        *:focus-visible {
+            outline: 3px solid var(--color-gold);
+            outline-offset: 3px;
+        }
+
+        /* Smooth Page Transitions */
+        .page-transition {
+            animation: fadeInUp 0.6s ease;
+        }
+
+        /* Decorative Elements */
+        .decorative-line {
+            width: 80px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--color-gold), var(--color-green-dark));
+            margin: var(--spacing-md) auto;
+            border-radius: 2px;
+        }
+
+        /* Quote Styling */
+        blockquote {
+            border-left: 4px solid var(--color-gold);
+            padding-left: var(--spacing-md);
+            margin: var(--spacing-md) 0;
+            font-family: var(--font-accent);
+            font-size: 1.3rem;
+            font-style: italic;
+            color: var(--color-secondary);
+            background: var(--color-cream);
+            padding: var(--spacing-md) var(--spacing-md) var(--spacing-md) var(--spacing-md);
+            border-radius: var(--radius-sm);
+        }
+
+        /* Highlight Text */
+        .highlight {
+            background: linear-gradient(120deg, rgba(212, 175, 55, 0.25) 0%, rgba(212, 175, 55, 0.25) 100%);
+            background-repeat: no-repeat;
+            background-size: 100% 40%;
+            background-position: 0 88%;
+            padding: 0 0.2rem;
+            border-radius: 2px;
+        }
+
+        /* Number Counter Animation */
+        .counter {
+            display: inline-block;
+        }
+
+        /* Tooltip */
+        [data-tooltip] {
+            position: relative;
+        }
+
+        [data-tooltip]::after {
+            content: attr(data-tooltip);
+            position: absolute;
+            bottom: 100%;
+            left: 50%;
+            transform: translateX(-50%) translateY(-8px);
+            padding: 0.5rem 1rem;
+            background: var(--color-primary);
+            color: var(--color-white);
+            font-size: 0.85rem;
+            white-space: nowrap;
+            border-radius: var(--radius-sm);
+            opacity: 0;
+            visibility: hidden;
+            transition: all var(--transition-fast);
+            pointer-events: none;
+            z-index: 1000;
+        }
+
+        [data-tooltip]:hover::after {
+            opacity: 1;
+            visibility: visible;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        /* Glassmorphism Effect */
+        .glass {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        /* Gradient Text Utility */
+        .gradient-text {
+            background: linear-gradient(135deg, var(--color-gold) 0%, var(--color-brown-light) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Parallax Container Helper */
+        .parallax-container {
+            overflow: hidden;
+            position: relative;
+        }
+
+        .parallax-element {
+            will-change: transform;
+        }
+    </style>
+</head>
+<body class="page-transition">
+    <!-- Preloader -->
+    <div class="preloader" id="preloader">
+        <div class="preloader-content">
+            <div class="preloader-logo">
+                <!-- CAMBIO 1: Logo actualizado por Arom.e.jpeg -->
+                <img src="C:\Users\Fernanda\Downloads\Arom.e.jpeg" alt="Aroma Eterno Logo">
+            </div>
+            <div class="preloader-text">Aroma Eterno</div>
+            <div class="preloader-spinner"></div>
+        </div>
+    </div>
+
+    <!-- Header / Navigation -->
+    <header class="header" id="header">
+        <div class="header-container">
+            <a href="#hero" class="logo">
+                <!-- CAMBIO 1: Logo actualizado por Arom.e.jpeg -->
+                <img src="C:\Users\Fernanda\Downloads\Arom.e.jpeg" alt="Aroma Eterno Logo" class="logo-img">
+                <span class="logo-text">AROMA ETERNO</span>
+            </a>
+
+            <nav>
+                <ul class="nav-menu" id="navMenu">
+                    <li><a href="#hero" class="nav-link">Inicio</a></li>
+                    <li><a href="#marca" class="nav-link">Marca</a></li>
+                    <li><a href="#historia" class="nav-link">Historia</a></li>
+                    <li><a href="#productos" class="nav-link">Productos</a></li>
+                    <li><a href="#origen" class="nav-link">Origen</a></li>
+                    <li><a href="#contacto" class="nav-link">Contacto</a></li>
+                </ul>
+            </nav>
+
+            <div class="menu-toggle" id="menuToggle" aria-label="Menú" role="button" tabindex="0">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+        <div class="hero-background">
+            <img 
+                src="https://z-cdn-media.chatglm.cn/files/c486ed84-9f26-49d3-9ea3-c59aca4c3875.jpeg?auth_key=1876630581-fbeaf1cada1645278fc2d70a01d95f28-0-52ae4003ad4405b89a556b84a4674ef7" 
+                alt="Plantación de Café Aroma Eterno - Café de Origen Cosechado con Pasión" 
+                class="hero-bg-image"
+            >
+        </div>
+        <div class="hero-overlay"></div>
+        
+        <!-- Floating Particles -->
+        <div class="hero-particles" id="particles"></div>
+
+        <div class="hero-content">
+            <div class="hero-badge">✦ Café de Origen Premium ✦</div>
+            <h1 class="hero-title">
+                <span>AROMA ETERNO</span>
+            </h1>
+            <p class="hero-subtitle">Cosechado con Pasión • Elaborado con Amor</p>
+            <p class="hero-description">
+                Un legado familiar que trasciende generaciones. Cada grano cuenta una historia de dedicación, 
+                amor por la tierra y el sueño eterno de compartir el mejor café ecuatoriano con el mundo.
+            </p>
+            <div class="hero-buttons">
+                <a href="#productos" class="btn btn-primary">
+                    <span>🌿</span> Descubrir Productos
+                </a>
+                <a href="#historia" class="btn btn-secondary">
+                    <span>📖</span> Nuestra Historia
+                </a>
+            </div>
+        </div>
+
+        <div class="scroll-indicator">
+            <span>Scroll</span>
+            <div class="scroll-mouse"></div>
+        </div>
+    </section>
+
+    <!-- Logo / Brand Section -->
+    <section class="logo-section section-padding" id="marca">
+        <div class="container">
+            <div class="logo-showcase reveal-scale">
+                <!-- CAMBIO 1: Logo actualizado por Arom.e.jpeg -->
+                <div class="logo-display">
+                    <img 
+                        src="C:\Users\Fernanda\Downloads\Arom.e.jpeg" 
+                        alt="Logo Aroma Eterno - Símbolo Infinito"
+                    >
+                </div>
+                
+                <div class="logo-description">
+                    <h2>La Esencia del Café Eterno</h2>
+                    <div class="decorative-line"></div>
+                    <p>
+                        Nuestro logo representa el símbolo infinito, una representación visual de nuestra filosofía: 
+                        el aroma del café perdura en la memoria, se transmite de generación en generación, 
+                        y se convierte en una experiencia eterna.
+                    </p>
+                </div>
+
+                <div class="brand-values">
+                    <div class="value-card reveal delay-100">
+                        <div class="value-icon">🌱</div>
+                        <h4>Origen Sostenible</h4>
+                        <p>Cultivado con respeto por la tierra y las futuras generaciones.</p>
+                    </div>
+                    <div class="value-card reveal delay-200">
+                        <div class="value-icon">⭐</div>
+                        <h4>Calidad Premium</h4>
+                        <p>Cada grano es seleccionado cuidadosamente para garantizar excelencia.</p>
+                    </div>
+                    <div class="value-card reveal delay-300">
+                        <div class="value-icon">❤️</div>
+                        <h4>Hecho con Amor</h4>
+                        <p>Décadas de pasión y dedicación en cada taza de café.</p>
+                    </div>
+                    <div class="value-card reveal delay-400">
+                        <div class="value-icon">👨‍👩‍👧‍👦</div>
+                        <h4>Legado Familiar</h4>
+                        <p>Una tradición que une generaciones en busca de la perfección.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- History Section -->
+    <section class="history-section section-padding-large" id="historia">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="subtitle">Nuestra Historia</span>
+                <h2>El Despertar de un Sueño</h2>
+                <div class="decorative-line"></div>
+            </div>
+
+            <div class="history-content">
+                <div class="history-text">
+                    <p class="reveal">
+                        Hay vidas que parecen escritas en línea recta, y hay otras que encuentran su verdadero norte 
+                        cuando el sol ya está en lo alto. Esta es la historia de un hombre que nació el 
+                        <strong class="highlight">27 de agosto de 1957</strong>, en el corazón del campo, pero que pasó sus primeras 
+                        cuatro décadas trabajando la tierra sin saber que, bajo sus pies, crecía el propósito que definiría su existencia.
+                    </p>
+
+                    <p class="reveal delay-200">
+                        Durante años, su camino fue del esfuerzo honesto, pero carente de una chispa propia. Trabajó 
+                        con la disciplina de quien cumple un deber, hasta que a los <strong class="highlight">40 años</strong> el destino le puso 
+                        una semilla de café en las manos. No fue solo un cultivo; fue una revelación. En el aroma del 
+                        grano recién tostado y en el rito de la cosecha, descubrió que su vida no estaba destinada a la rutina, 
+                        sino a la creación.
+                    </p>
+
+                    <h3 class="reveal delay-300">La Siembra de una Ambición</h3>
+
+                    <p class="reveal delay-400">
+                        Desde aquel momento, dedicó cada gota de sudor a transformar su finca. Compró, invirtió y aprendió 
+                        los secretos del grano. Sin embargo, durante mucho tiempo, el sueño permanecía a medias: el café salía 
+                        de su tierra como materia prima, perdiendo su nombre y su esencia en manos de terceros. Pero el espíritu 
+                        de superación no tiene fecha de caducidad.
+                    </p>
+
+                    <div class="timeline-marker reveal delay-500">
+                        <span class="timeline-year">2022</span>
+                        <span class="timeline-event">A los 65 años, decide acelerar su sueño</span>
+                    </div>
+
+                    <p class="reveal delay-600">
+                        A los 65 años, cuando muchos deciden detenerse, él decidió acelerar. Con la sabiduría que solo dan 
+                        los años y la valentía de quien decide romper sus propios límites, entendió que el café de su vida 
+                        merecía ser protagonista. Ya no bastaba con cosecharlo; el mundo debía probarlo tal como él lo imaginó.
+                    </p>
+
+                    <h3 class="reveal delay-700">Un Legado que Trasciende</h3>
+
+                    <p class="reveal delay-800">
+                        En este <strong class="highlight">2026</strong>, lo que comenzó como una inquietud solitaria se ha convertido en una misión compartida. 
+                        Con el impulso de sus hijos y la frescura de sus nietos, el sueño ha cobrado una forma definitiva. 
+                        De esa unión generacional nace Aroma Eterno.
+                    </p>
+
+                    <blockquote class="reveal delay-800">
+                        "El nombre no es una casualidad. Es la promesa de un hombre que quiso que su esencia perdurara 
+                        más allá de su propio tiempo."
+                    </blockquote>
+
+                    <p class="reveal delay-800">
+                        Aroma Eterno representa ese olor que se queda impregnado en la memoria de una casa, esa fragancia 
+                        que une a la familia en la mesa y que, como el amor de un abuelo, se niega a morir.
+                    </p>
+
+                    <p class="reveal delay-800">
+                        Hoy, a sus <strong class="highlight">69 años</strong>, él no solo entrega una bolsa de café; entrega décadas de búsqueda, 
+                        de superación y la prueba viviente de que nunca es tarde para encontrar un propósito y hacerlo eterno.
+                    </p>
+                </div>
+
+                <div class="history-images">
+                    <div class="history-image-grid">
+                        <div class="history-image-wrapper reveal-left">
+                            <img 
+                                src="https://z-cdn-media.chatglm.cn/files/64d150ad-53ab-446a-88ec-1552f5dfc963.jpeg?auth_key=1876628279-af3fdc8f36be45dfa7b6052c08d90ff9-0-4c02f608cabaf7750a859b1d32efc9ee" 
+                                alt="Fundador examinando plantas de café"
+                                loading="lazy"
+                            >
+                            <div class="history-image-overlay">
+                                <p class="history-image-caption">El fundador cuidando cada planta con dedicación</p>
+                            </div>
+                        </div>
+
+                        <div class="history-image-wrapper reveal-right delay-200">
+                            <img 
+                                src="https://z-cdn-media.chatglm.cn/files/37fe863f-cbad-41a2-88fe-dd3d4d41b583.jpeg?auth_key=1876628279-eebe50f629c549179bd0c1f046dd2c03-0-3424fbfa859137f36298181e9b99d25f" 
+                                alt="Cosecha artesanal de café"
+                                loading="lazy"
+                            >
+                            <div class="history-image-overlay">
+                                <p class="history-image-caption">Cosecha manual seleccionando solo los mejores granos</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CAMBIO 2: Imagen del bosque/plantación (Bos.1.jpeg) -->
+    <div style="width:100%;height:500px;overflow:hidden;">
+        <img 
+            src="C:\Users\Fernanda\Downloads\Bos.1.jpeg" 
+            alt="Plantación de café Aroma Eterno - Bosque de café" 
+            style="width:100%;height:100%;object-fit:cover;display:block;"
+            loading="lazy"
+        >
+    </div>
+
+    <!-- Products Section -->
+    <!-- CAMBIO 3: Productos reemplazados por los 4 kits -->
+    <section class="products-section section-padding-large" id="productos">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="subtitle">Nuestros Productos</span>
+                <h2>Descubre Nuestra Línea Premium</h2>
+                <div class="decorative-line"></div>
+            </div>
+
+            <p class="products-intro reveal">
+                Cada producto de Aroma Eterno es el resultado de décadas de experiencia, pasión y compromiso con la calidad. 
+                Desde nuestra finca hasta tu taza, cada paso está cuidado con amor y dedicación artesanal.
+            </p>
+
+            <div class="products-grid">
+                <!-- Kit 1: Kit Legado Eterno - $70 -->
+                <div class="product-card reveal-scale delay-100">
+                    <div class="product-image-wrapper">
+                        <span class="product-badge">Exclusivo</span>
+                        <!-- CAMBIO 3: Imagen Kit.Lega.jpeg -->
+                        <img 
+                            src="C:\Users\Fernanda\Downloads\Kit.Lega.jpeg" 
+                            alt="Kit Legado Eterno - Cofre premium con café orgánico, cuaderno de corcho, taza térmica y accesorios"
+                            loading="lazy"
+                        >
+                        <div class="product-overlay">
+                            <button class="product-quick-view">Ver Detalles</button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-category">Kit de Regalo</div>
+                        <h3 class="product-name">Kit Legado Eterno</h3>
+                        <p class="product-description">
+                            Un elegante cofre negro con grabados dorados que incluye un cuaderno de corcho artesanal, 
+                            una taza térmica con diseño floral, bolsa de yute y accesorios de madera. Acompañado de 
+                            café orgánico certificado con el sello "Aroma que Perdura". La experiencia completa de 
+                            Aroma Eterno en un solo regalo.
+                        </p>
+                        <div class="product-features">
+                            <span class="feature-tag">Cofre Premium</span>
+                            <span class="feature-tag">Café Orgánico</span>
+                            <span class="feature-tag">Cuaderno Cork</span>
+                            <span class="feature-tag">Taza Térmica</span>
+                            <span class="feature-tag">Regalo Exclusivo</span>
+                        </div>
+                        <div class="product-footer">
+                            <span class="product-price">$70.00</span>
+                            <button class="product-btn">Comprar Ahora →</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kit 2: Kit Trilogia Eterna - $75 -->
+                <div class="product-card reveal-scale delay-200">
+                    <div class="product-image-wrapper">
+                        <span class="product-badge">Popular</span>
+                        <!-- CAMBIO 3: Imagen Kit.trio.jpeg -->
+                        <img 
+                            src="C:\Users\Fernanda\Downloads\Kit.trio.jpeg" 
+                            alt="Kit Trilogia Eterna - Cofre con tres selecciones especiales de café"
+                            loading="lazy"
+                        >
+                        <div class="product-overlay">
+                            <button class="product-quick-view">Ver Detalles</button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-category">Kit de Regalo</div>
+                        <h3 class="product-name">Kit Trilogia Eterna</h3>
+                        <p class="product-description">
+                            Elegante cofre negro que alberga tres selecciones especiales de café Aroma Eterno. 
+                            Cada lata representa una faceta de nuestro proceso artesanal, desde la siembra hasta 
+                            la taza. Incluye elementos decorativos con motivos florales y naturales que evocan 
+                            nuestra tierra cafetera.
+                        </p>
+                        <div class="product-features">
+                            <span class="feature-tag">Tres Selecciones</span>
+                            <span class="feature-tag">Cofre Negro</span>
+                            <span class="feature-tag">Edición Especial</span>
+                            <span class="feature-tag">Artesanal</span>
+                            <span class="feature-tag">Colección</span>
+                        </div>
+                        <div class="product-footer">
+                            <span class="product-price">$75.00</span>
+                            <button class="product-btn">Comprar Ahora →</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kit 3: Kit Reserva Eterna - $120 -->
+                <div class="product-card reveal-scale delay-300">
+                    <div class="product-image-wrapper">
+                        <span class="product-badge">Premium</span>
+                        <!-- CAMBIO 3: Imagen Reserva.jpeg -->
+                        <img 
+                            src="C:\Users\Fernanda\Downloads\Reserva.jpeg" 
+                            alt="Kit Reserva Eterna - Colección exclusiva Regalo para el Alma con tres latas de café reserva"
+                            loading="lazy"
+                        >
+                        <div class="product-overlay">
+                            <button class="product-quick-view">Ver Detalles</button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-category">Colección Especial</div>
+                        <h3 class="product-name">Kit Reserva Eterna</h3>
+                        <p class="product-description">
+                            Nuestra colección más exclusiva: "Regalo para el Alma". Un cofre premium con tres latas 
+                            de café reserva, bolsa de tela artesanal, accesorios de escritura y elementos decorativos 
+                            de madera. La Colección Vive Tu Historia en su máxima expresión, para quienes buscan 
+                            lo extraordinario.
+                        </p>
+                        <div class="product-features">
+                            <span class="feature-tag">Colección Exclusiva</span>
+                            <span class="feature-tag">Regalo Premium</span>
+                            <span class="feature-tag">Tres Reservas</span>
+                            <span class="feature-tag">Accesorios</span>
+                            <span class="feature-tag">Vive Tu Historia</span>
+                        </div>
+                        <div class="product-footer">
+                            <span class="product-price">$120.00</span>
+                            <button class="product-btn">Comprar Ahora →</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kit 4: Aroma Eterno café en grano - $35 -->
+                <div class="product-card reveal-scale delay-400">
+                    <div class="product-image-wrapper">
+                        <span class="feature-tag" style="position:absolute;top:var(--spacing-md);right:var(--spacing-md);background:var(--color-gold);color:var(--color-primary);padding:0.5rem 1.2rem;border-radius:50px;font-family:var(--font-secondary);font-size:0.75rem;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;box-shadow:var(--shadow-md);z-index:10;border:1px solid var(--color-cream-dark);">Artesanal</span>
+                        <!-- CAMBIO 3: Imagen Caf.jpeg -->
+                        <img 
+                            src="C:\Users\Fernanda\Downloads\Caf.jpeg" 
+                            alt="Aroma Eterno café en grano - Bolsa de yute con sello Vive Tu Historia"
+                            loading="lazy"
+                        >
+                        <div class="product-overlay">
+                            <button class="product-quick-view">Ver Detalles</button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-category">Línea Clásica</div>
+                        <h3 class="product-name">Aroma Eterno café en grano</h3>
+                        <p class="product-description">
+                            Café en grano de origen presentado en una auténtica bolsa de yute con el sello 
+                            "Vive Tu Historia". Acompañado de elementos naturales que reflejan el origen 
+                            artesanal del producto. La esencia pura de nuestra finca, directamente a tu mesa, 
+                            con el aroma inconfundible del café recién tostado.
+                        </p>
+                        <div class="product-features">
+                            <span class="feature-tag">Café en Grano</span>
+                            <span class="feature-tag">Bolsa de Yute</span>
+                            <span class="feature-tag">Origen Artesanal</span>
+                            <span class="feature-tag">Vive Tu Historia</span>
+                            <span class="feature-tag">Orgánico</span>
+                        </div>
+                        <div class="product-footer">
+                            <span class="product-price">$35.00</span>
+                            <button class="product-btn">Comprar Ahora →</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Origin Section -->
+    <section class="origin-section section-padding-large" id="origen">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="subtitle">Nuestro Origen</span>
+                <h2>Café de Origen - Cosechado con Pasión</h2>
+                <div class="decorative-line"></div>
+            </div>
+
+            <div class="origin-showcase reveal-scale">
+                <img 
+                    src="https://z-cdn-media.chatglm.cn/files/e601dcaa-8af4-4b2f-8b1c-8f711295efad.jpeg?auth_key=1876628279-762062ba9e024e2db1f768da0189394c-0-b24754822d2e51e2b8b48ddeaa06f324" 
+                    alt="Plantación de Café Aroma Eterno"
+                    class="origin-image"
+                    loading="lazy"
+                >
+                <div class="origin-overlay"></div>
+                <div class="origin-content">
+                    <h2>Tierra Fértil, Café Excepcional</h2>
+                    <p>
+                        Nuestras plantaciones se encuentran en el corazón de Ecuador, donde la altitud perfecta, 
+                        el clima ideal y la tierra fértil se combinan para producir granos de café excepcionales.
+                    </p>
+                    <p>
+                        Cada cosecha es realizada manualmente, seleccionando solo los granos en su punto óptimo 
+                        de maduración. Este proceso artesanal garantiza que cada taza de Aroma Eterno lleve consigo 
+                        la esencia de nuestra tierra y el amor de quienes la cultivan.
+                    </p>
+
+                    <div class="origin-stats">
+                        <div class="stat-item">
+                            <div class="stat-number counter" data-target="69">0</div>
+                            <div class="stat-label">Años de Experiencia</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number counter" data-target="100">0%</div>
+                            <div class="stat-label">Cosecha Manual</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number counter" data-target="3">0</div>
+                            <div class="stat-label">Generaciones</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number counter" data-target="2026">0</div>
+                            <div class="stat-label">Año Fundacional</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact-section section-padding-large" id="contacto">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="subtitle">Contáctanos</span>
+                <h2>Conecta con Nosotros</h2>
+                <div class="decorative-line"></div>
+            </div>
+
+            <p class="products-intro reveal" style="max-width: 800px; margin: 0 auto var(--spacing-xl); color: var(--color-secondary);">
+                Estamos aquí para ti. Ya sea para conocer más sobre nuestros productos, realizar un pedido o simplemente 
+                compartir tu experiencia con Aroma Eterno, nos encantaría escucharte.
+            </p>
+
+            <div class="contact-grid">
+                <div class="contact-info reveal-left">
+                    <h3>Síguenos en Redes Sociales</h3>
+                    <p>
+                        Mantente actualizado con nuestras novedades, recetas exclusivas y detrás de cámaras 
+                        de nuestro proceso de producción cafetera.
+                    </p>
+
+                    <div class="social-links">
+                        <!-- Instagram -->
+                        <a href="https://www.instagram.com/aroma_eterno.ec?utm_source=qr&igsh=cGV4OGY5ajF0aWo3" target="_blank" rel="noopener noreferrer" class="social-link">
+                            <div class="social-icon">📷</div>
+                            <div class="social-details">
+                                <div class="social-platform">Instagram</div>
+                                <div class="social-handle">@aroma_eterno.ec</div>
+                                <div class="social-description">
+                                    Descubre el mundo visual de Aroma Eterno: fotos de nuestra finca, 
+                                    procesos de producción y comunidad cafetera.
+                                </div>
+                            </div>
+                        </a>
+
+                        <!-- TikTok -->
+                        <a href="https://www.tiktok.com/@tame.ec?_r=1&_t=ZS-95X5JktvxOa" target="_blank" rel="noopener noreferrer" class="social-link">
+                            <div class="social-icon">🎵</div>
+                            <div class="social-details">
+                                <div class="social-platform">TikTok</div>
+                                <div class="social-handle">@tame.ec</div>
+                                <div class="social-description">
+                                    Contenido dinámico y entretenido sobre el café, recetas rápidas 
+                                    y momentos especiales de nuestra familia productora.
+                                </div>
+                            </div>
+                        </a>
+
+                        <!-- WhatsApp -->
+                        <a href="https://wa.me/593998956537" target="_blank" rel="noopener noreferrer" class="social-link">
+                            <div class="social-icon">💬</div>
+                            <div class="social-details">
+                                <div class="social-platform">WhatsApp</div>
+                                <div class="social-handle">+593 99 895 6537</div>
+                                <div class="social-description">
+                                    Atención personalizada para pedidos, consultas y soporte directo. 
+                                    Respuesta rápida y atención cálida.
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="contact-form-wrapper reveal-right">
+                    <h3>Envíanos un Mensaje</h3>
+                    <form id="contactForm" class="contact-form">
+                        <div class="form-group">
+                            <label for="name" class="form-label">Nombre Completo</label>
+                            <input type="text" id="name" name="name" class="form-input" placeholder="Tu nombre" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email" class="form-label">Correo Electrónico</label>
+                            <input type="email" id="email" name="email" class="form-input" placeholder="tu@email.com" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="subject" class="form-label">Asunto</label>
+                            <input type="text" id="subject" name="subject" class="form-input" placeholder="¿En qué podemos ayudarte?" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="message" class="form-label">Mensaje</label>
+                            <textarea id="message" name="message" class="form-textarea" placeholder="Escribe tu mensaje aquí..." required></textarea>
+                        </div>
+
+                        <button type="submit" class="form-submit">
+                            Enviar Mensaje ✉️
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="footer-logo-container">
+                        <!-- CAMBIO 1: Logo actualizado por Arom.e.jpeg -->
+                        <img 
+                            src="REEMPLAZAR__Arom_e.jpeg" 
+                            alt="Aroma Eterno Logo" 
+                            class="footer-logo"
+                        >
+                        <span class="footer-brand-name">AROMA ETERNO</span>
+                    </div>
+                    
+                    <p>
+                        Aroma Eterno: Más que café, es un legado familiar que trasciende generaciones. 
+                        Cada grano cuenta una historia de dedicación, amor por la tierra y el sueño eterno 
+                        de compartir el mejor café ecuatoriano.
+                    </p>
+                    <div class="footer-social">
+                        <a href="https://www.instagram.com/aroma_eterno.ec?utm_source=qr&igsh=cGV4OGY5ajF0aWo3" target="_blank" rel="noopener noreferrer" aria-label="Instagram">📷</a>
+                        <a href="https://www.tiktok.com/@tame.ec?_r=1&_t=ZS-95X5JktvxOa" target="_blank" rel="noopener noreferrer" aria-label="TikTok">🎵</a>
+                        <a href="https://wa.me/593998956537" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">💬</a>
+                    </div>
+                </div>
+
+                <div class="footer-column">
+                    <h4 class="footer-heading">Navegación</h4>
+                    <ul class="footer-links">
+                        <li><a href="#hero">Inicio</a></li>
+                        <li><a href="#marca">Nuestra Marca</a></li>
+                        <li><a href="#historia">Historia</a></li>
+                        <li><a href="#productos">Productos</a></li>
+                        <li><a href="#origen">Origen</a></li>
+                        <li><a href="#contacto">Contacto</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column">
+                    <h4 class="footer-heading">Productos</h4>
+                    <ul class="footer-links">
+                        <li><a href="#productos">Café en Polvo</a></li>
+                        <li><a href="#productos">Café Tostado</a></li>
+                        <li><a href="#productos">Cápsulas Premium</a></li>
+                        <li><a href="#productos">Ediciones Especiales</a></li>
+                        <li><a href="#productos">Pack Familia</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column">
+                    <h4 class="footer-heading">Contacto</h4>
+                    <ul class="footer-links">
+                        <li><a href="mailto:info@aromaeterno.ec">📧 info@aromaeterno.ec</a></li>
+                        <li><a href="https://wa.me/593998956537">📱 +593 99 895 6537</a></li>
+                        <li><a href="https://www.instagram.com/aroma_eterno.ec" target="_blank">📷 @aroma_eterno.ec</a></li>
+                        <li><a href="https://www.tiktok.com/@tame.ec" target="_blank">🎵 @tame.ec</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p class="footer-copyright">
+                    © 2026 Aroma Eterno. Todos los derechos reservados. Hecho con ❤️ en Ecuador.
+                </p>
+                <div class="footer-legal">
+                    <a href="#">Política de Privacidad</a>
+                    <a href="#">Términos de Servicio</a>
+                    <a href="#">FAQ</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button class="back-to-top" id="backToTop" aria-label="Volver arriba">
+        ↑
+    </button>
+
+    <!-- JavaScript -->
+    <script>
+        // ============================================
+        // PRELOADER - ROBUSTO Y GARANTIZADO
+        // ============================================
+        (function() {
+            'use strict';
+            
+            const preloader = document.getElementById('preloader');
+            let preloaderRemoved = false;
+            
+            function removePreloader() {
+                if (!preloaderRemoved && preloader) {
+                    preloader.classList.add('hidden');
+                    document.body.style.overflow = 'auto';
+                    preloaderRemoved = true;
+                    console.log('✅ Preloader removido exitosamente');
+                    
+                    setTimeout(() => {
+                        if (typeof initScrollReveal === 'function') {
+                            initScrollReveal();
+                        }
+                    }, 100);
+                }
+            }
+            
+            window.addEventListener('load', () => {
+                console.log('📦 Evento "load" disparado');
+                setTimeout(removePreloader, 1500);
+            });
+            
+            document.addEventListener('DOMContentLoaded', () => {
+                console.log('📄 DOMContentLoaded disparado');
+                setTimeout(() => {
+                    if (!preloaderRemoved) {
+                        console.log('⏰ Forzando cierre del preloader (timeout de seguridad)');
+                        removePreloader();
+                    }
+                }, 4000);
+            });
+            
+            setTimeout(() => {
+                if (!preloaderRemoved) {
+                    console.log('🚨 EMERGENCIA: Forzando cierre del preloader');
+                    removePreloader();
+                }
+            }, 6000);
+            
+        })();
+
+        // ============================================
+        // HEADER SCROLL EFFECT
+        // ============================================
+        const header = document.getElementById('header');
+        let lastScroll = 0;
+
+        window.addEventListener('scroll', () => {
+            const currentScroll = window.pageYOffset;
+            
+            if (currentScroll > 100) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+            
+            lastScroll = currentScroll;
+        });
+
+        // ============================================
+        // MOBILE MENU TOGGLE
+        // ============================================
+        const menuToggle = document.getElementById('menuToggle');
+        const navMenu = document.getElementById('navMenu');
+
+        menuToggle.addEventListener('click', () => {
+            menuToggle.classList.toggle('active');
+            navMenu.classList.toggle('active');
+            document.body.style.overflow = navMenu.classList.contains('active') ? 'hidden' : 'auto';
+        });
+
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                menuToggle.classList.remove('active');
+                navMenu.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            });
+        });
+
+        document.addEventListener('click', (e) => {
+            if (!navMenu.contains(e.target) && !menuToggle.contains(e.target)) {
+                menuToggle.classList.remove('active');
+                navMenu.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            }
+        });
+
+        menuToggle.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                menuToggle.click();
+            }
+        });
+
+        // ============================================
+        // SMOOTH SCROLL FOR ANCHOR LINKS
+        // ============================================
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                if (targetElement) {
+                    const headerHeight = header.offsetHeight;
+                    const targetPosition = targetElement.offsetTop - headerHeight;
+                    
+                    window.scrollTo({
+                        top: targetPosition,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // ============================================
+        // SCROLL REVEAL ANIMATION
+        // ============================================
+        function initScrollReveal() {
+            console.log('🎬 Iniciando Scroll Reveal Animations');
+            
+            const reveals = document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-scale');
+            
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.15
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                    }
+                });
+            }, observerOptions);
+
+            reveals.forEach(reveal => {
+                observer.observe(reveal);
+            });
+            
+            console.log(`✅ ${reveals.length} elementos observados para animación`);
+        }
+
+        if (document.readyState === 'complete' || document.readyState === 'interactive') {
+            setTimeout(initScrollReveal, 100);
+        } else {
+            document.addEventListener('DOMContentLoaded', () => {
+                setTimeout(initScrollReveal, 100);
+            });
+        }
+
+        // ============================================
+        // BACK TO TOP BUTTON
+        // ============================================
+        const backToTopBtn = document.getElementById('backToTop');
+
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 500) {
+                backToTopBtn.classList.add('visible');
+            } else {
+                backToTopBtn.classList.remove('visible');
+            }
+        });
+
+        backToTopBtn.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // ============================================
+        // COUNTER ANIMATION
+        // ============================================
+        function animateCounter(element) {
+            const target = parseInt(element.getAttribute('data-target'));
+            const duration = 2000;
+            const step = target / (duration / 16);
+            let current = 0;
+
+            const updateCounter = () => {
+                current += step;
+                if (current < target) {
+                    element.textContent = Math.floor(current);
+                    requestAnimationFrame(updateCounter);
+                } else {
+                    element.textContent = target;
+                }
+            };
+
+            updateCounter();
+        }
+
+        const counterObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    animateCounter(entry.target);
+                    counterObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.5 });
+
+        document.querySelectorAll('.counter').forEach(counter => {
+            counterObserver.observe(counter);
+        });
+
+        // ============================================
+        // PARTICLE EFFECT FOR HERO
+        // ============================================
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            if (!particlesContainer) return;
+            
+            const particleCount = 30;
+
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 15 + 's';
+                particle.style.animationDuration = (Math.random() * 10 + 10) + 's';
+                particle.style.opacity = Math.random() * 0.6 + 0.2;
+                particle.style.width = (Math.random() * 4 + 2) + 'px';
+                particle.style.height = particle.style.width;
+                particlesContainer.appendChild(particle);
+            }
+        }
+
+        createParticles();
+
+        // ============================================
+        // PARALLAX EFFECT FOR HERO IMAGE
+        // ============================================
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const heroImage = document.querySelector('.hero-bg-image');
+            
+            if (heroImage && scrolled < window.innerHeight) {
+                heroImage.style.transform = `scale(1.1) translateY(${scrolled * 0.3}px)`;
+            }
+        });
+
+        // ============================================
+        // CONTACT FORM HANDLING
+        // ============================================
+        const contactForm = document.getElementById('contactForm');
+
+        if (contactForm) {
+            contactForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                
+                const formData = new FormData(contactForm);
+                const data = Object.fromEntries(formData);
+                
+                if (!data.name || !data.email || !data.subject || !data.message) {
+                    showNotification('Por favor, completa todos los campos.', 'error');
+                    return;
+                }
+
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                if (!emailRegex.test(data.email)) {
+                    showNotification('Por favor, ingresa un correo electrónico válido.', 'error');
+                    return;
+                }
+
+                const submitBtn = contactForm.querySelector('.form-submit');
+                const originalText = submitBtn.textContent;
+                submitBtn.textContent = 'Enviando...';
+                submitBtn.disabled = true;
+
+                setTimeout(() => {
+                    showNotification('¡Mensaje enviado con éxito! Te contactaremos pronto.', 'success');
+                    contactForm.reset();
+                    submitBtn.textContent = originalText;
+                    submitBtn.disabled = false;
+                }, 2000);
+            });
+        }
+
+        // ============================================
+        // NOTIFICATION SYSTEM
+        // ============================================
+        function showNotification(message, type = 'info') {
+            const existingNotification = document.querySelector('.notification');
+            if (existingNotification) {
+                existingNotification.remove();
+            }
+
+            const notification = document.createElement('div');
+            notification.className = `notification notification-${type}`;
+            notification.innerHTML = `
+                <span>${message}</span>
+                <button onclick="this.parentElement.remove()">×</button>
+            `;
+
+            Object.assign(notification.style, {
+                position: 'fixed',
+                top: '100px',
+                right: '20px',
+                padding: '1rem 1.5rem',
+                borderRadius: '12px',
+                backgroundColor: type === 'success' ? '#3D5A3D' : type === 'error' ? '#8B0000' : '#4A3728',
+                color: '#FFFFFF',
+                fontFamily: 'var(--font-secondary)',
+                fontSize: '0.95rem',
+                fontWeight: '500',
+                boxShadow: '0 10px 40px rgba(0, 0, 0, 0.3)',
+                zIndex: '99999',
+                display: 'flex',
+                alignItems: 'center',
+                gap: '1rem',
+                animation: 'slideInFromBottom 0.5s ease',
+                maxWidth: '400px'
+            });
+
+            const closeBtn = notification.querySelector('button');
+            Object.assign(closeBtn.style, {
+                background: 'none',
+                border: 'none',
+                color: '#FFFFFF',
+                fontSize: '1.5rem',
+                cursor: 'pointer',
+                padding: '0',
+                lineHeight: '1',
+                opacity: '0.8'
+            });
+
+            document.body.appendChild(notification);
+
+            setTimeout(() => {
+                if (notification.parentElement) {
+                    notification.style.animation = 'fadeInUp 0.5s ease reverse';
+                    setTimeout(() => notification.remove(), 500);
+                }
+            }, 5000);
+        }
+
+        // ============================================
+        // PRODUCT CARD INTERACTIONS
+        // ============================================
+        document.querySelectorAll('.product-card').forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                card.style.transform = 'translateY(-15px) scale(1.02)';
+            });
+
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'translateY(0) scale(1)';
+            });
+        });
+
+        document.querySelectorAll('.product-quick-view').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const productName = btn.closest('.product-card').querySelector('.product-name').textContent;
+                showNotification(`Viendo detalles de: ${productName}`, 'info');
+            });
+        });
+
+        document.querySelectorAll('.product-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const productName = btn.closest('.product-card').querySelector('.product-name').textContent;
+                showNotification(`¡${productName} agregado al carrito!`, 'success');
+            });
+        });
+
+        // ============================================
+        // ACTIVE NAVIGATION LINK HIGHLIGHTING
+        // ============================================
+        const sections = document.querySelectorAll('section[id]');
+        
+        function highlightNavLink() {
+            const scrollPos = window.scrollY + 150;
+
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.offsetHeight;
+                const sectionId = section.getAttribute('id');
+
+                if (scrollPos >= sectionTop && scrollPos < sectionTop + sectionHeight) {
+                    document.querySelectorAll('.nav-link').forEach(link => {
+                        link.classList.remove('active');
+                        link.style.color = '';
+                        
+                        if (link.getAttribute('href') === `#${sectionId}`) {
+                            link.classList.add('active');
+                            link.style.color = 'var(--color-gold)';
+                        }
+                    });
+                }
+            });
+        }
+
+        window.addEventListener('scroll', highlightNavLink);
+
+        // ============================================
+        // KEYBOARD NAVIGATION
+        // ============================================
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                if (navMenu.classList.contains('active')) {
+                    menuToggle.classList.remove('active');
+                    navMenu.classList.remove('active');
+                    document.body.style.overflow = 'auto';
+                }
+            }
+        });
+
+        // ============================================
+        // ERROR HANDLING FOR IMAGES
+        // ============================================
+        document.querySelectorAll('img').forEach(img => {
+            img.addEventListener('error', function() {
+                console.warn(`⚠️ Imagen no cargada: ${this.src}`);
+            });
+        });
+
+        // ============================================
+        // CONSOLE WELCOME MESSAGE
+        // ============================================
+        console.log('%c☕ AROMA ETERNO ☕', 'font-size: 24px; font-weight: bold; color: #D4AF37;');
+        console.log('%cCafé de Origen Premium - Cosechado con Pasión', 'font-size: 14px; color: #3D5A3D;');
+        console.log('%c© 2026 Todos los derechos reservados', 'font-size: 12px; color: #888;');
+        console.log('✅ Página web actualizada: Logo Arom.e, imagen Bos.1, y 4 kits de productos');
+
+        window.addEventListener('load', () => {
+            console.log('🎉 Todos los recursos cargados - Página lista');
+        });
+    </script>
+</body>
+</html>
